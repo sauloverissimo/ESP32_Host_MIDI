@@ -186,6 +186,8 @@ void setup() {
 }
 ```
 
+> **5 V on the OTG port.** As the host, the ESP32 board must supply 5 V on the VBUS pin of its OTG port. Bus-powered devices need it to turn on, and self-powered ones (a keyboard or synth with its own power supply) only connect when they detect it. Some ESP32-S3 dev boards connect VBUS only after a solder jumper is closed, often marked `USB-OTG`. If a device never connects, measure between VBUS and GND on the OTG port with the device plugged in: it should read close to 5 V (USB asks for at least 4.75 V).
+
 For a full host example that also decodes MIDI 2.0, see the `USB-Host-MIDI2` example.
 
 ### USB Host MIDI 2.0
